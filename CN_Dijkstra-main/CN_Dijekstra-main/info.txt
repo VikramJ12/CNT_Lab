@@ -1,0 +1,20 @@
+Enter number of nodes (e.g., 7): 4
+Enter number of edges: 4
+Enter each edge in format: from to weight (e.g., a c 3):
+Nodes should be between a and d.
+a b 1
+b c 2
+c d 1
+a d 1
+Enter source node (e.g., a): a
+
+Shortest distances from node a:
+Distance to a = 0
+Distance to b = 1
+Distance to c = 2
+Distance to d = 1
+
+Shortest paths from source:
+a -> b: a -> b (cost = 1)
+a -> c: a -> d -> c (cost = 2)
+a -> d: a -> d (cost = 1)

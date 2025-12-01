@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Yashraj | Academic Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0d1b2a, #1b263b);
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+      color: #4ecdc4;
+    }
+
+    header p {
+      color: #ccc;
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    h2.section-title {
+      text-align: center;
+      color: #4ecdc4;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      border-bottom: 2px solid #4ecdc4;
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 15px;
+      padding: 1.2rem;
+      transition: transform 0.25s ease, background 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .subject {
+      font-size: 0.85rem;
+      color: #a8ffef;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    .card h3 {
+      color: #ffe66d;
+      margin-bottom: 0;
+      font-size: 1.05rem;
+    }
+
+    .card .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p.desc {
+      color: #ddd;
+      font-size: 0.96rem;
+      margin-top: 6px;
+      display: none; /* hidden by default */
+    }
+
+    .card p.desc.open {
+      display: block;
+    }
+
+    .card .tech {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #a0e7e5;
+    }
+
+    .btn-info {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 6px 10px;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background .15s;
+      background-color: rgba(255,255,255,0.02);
+    }
+
+    .btn-info[aria-expanded="true"] {
+      background-color: rgba(78,205,196,0.12);
+      border-color: rgba(78,205,196,0.25);
+      color: #4ecdc4;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: rgba(255, 255, 255, 0.03);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: #bbb;
+      margin-top: 2.5rem;
+    }
+
+    a {
+      color: #4ecdc4;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Stiver Yashraj</h1>
+    <p>B.Tech 3rd Year Student | Academic Portfolio</p>
+  </header>
+
+  <section class="container">
+    <h2 class="section-title">Academic Projects</h2>
+    <div class="grid">
+
+      <!-- Card 1 -->
+      <div class="card">
+        <div class="subject">Computer Networks</div>
+        <div class="meta-row">
+          <h3>MediSafeChain</h3>
+          <button class="btn-info" aria-expanded="false" data-target="desc-1">Info</button>
+        </div>
+        <p id="desc-1" class="desc">MediSafeChain is a blockchain-based system that ensures the authenticity and traceability of medicines across the supply chain. It records every step — from manufacturing to delivery — on an immutable blockchain ledger. Each medicine batch gets a unique QR code, allowing users to verify its origin and details instantly. Using smart contracts, MediSafeChain automates verification, prevents fake drugs, and builds transparency and trust in the healthcare ecosystem.</p>
+        <p class="tech">Tech Stack: Solidity, Ethereum, QR Code API, Web3.js</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <div class="subject">Cloud Computing</div>
+        <div class="meta-row">
+          <h3>Loan Management System using Blockchain</h3>
+          <button class="btn-info" aria-expanded="false" data-target="desc-2">Info</button>
+        </div>
+        <p id="desc-2" class="desc">A Loan Management System using Blockchain leverages decentralized ledger technology to make the lending process more transparent, secure, and efficient. All loan-related transactions — including application, approval, disbursement, and repayment — are recorded on an immutable blockchain, eliminating fraud and data manipulation. Smart contracts automate credit verification, interest calculation, and payment scheduling, reducing manual errors and delays.</p>
+        <p class="tech">Tech Stack: Solidity, Node.js, MongoDB, AWS, Smart Contracts</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <div class="subject">Machine Learning</div>
+        <div class="meta-row">
+          <h3>Digit Recognition System</h3>
+          <button class="btn-info" aria-expanded="false" data-target="desc-3">Info</button>
+        </div>
+        <p id="desc-3" class="desc">Developed a CNN-based handwritten digit recognition model that accurately classifies digits from 0–9 using the MNIST dataset. The system utilizes TensorFlow and Keras for training deep neural networks and achieves over 95% accuracy. The project demonstrates the power of supervised learning and convolutional architectures in real-world pattern recognition.</p>
+        <p class="tech">Tech Stack: Python, TensorFlow, Keras</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card">
+        <div class="subject">DAA</div>
+        <div class="meta-row">
+          <h3>Food Delivery Agent Optimization System</h3>
+          <button class="btn-info" aria-expanded="false" data-target="desc-4">Info</button>
+        </div>
+        <p id="desc-4" class="desc">The Food Delivery Agent–Order Optimization System is a Java-based project that optimizes the assignment of delivery agents to customer orders using algorithms like the Hungarian Algorithm and Min-Cost Max-Flow. It minimizes total delivery distance and ensures fair workload distribution among agents. Backend: Spring Boot; Frontend: React with Leaflet maps for visualization.</p>
+        <p class="tech">Tech Stack: Java, Spring Boot, React, Leaflet Maps</p>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card">
+        <div class="subject">EDAI</div>
+        <div class="meta-row">
+          <h3>Optical Mark Recognition (OMR) Evaluation System</h3>
+          <button class="btn-info" aria-expanded="false" data-target="desc-5">Info</button>
+        </div>
+        <p id="desc-5" class="desc">This OMR Evaluation System automates the process of reading and scoring OMR sheets using image processing and AI techniques. The system extracts marked answers from scanned sheets, compares them with the correct key, and generates instant results with high accuracy. Designed for educational institutions to reduce manual errors and processing time.</p>
+        <p class="tech">Tech Stack: Python, OpenCV, NumPy, Flask</p>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="card">
+        <div class="subject">Design Thinking</div>
+        <div class="meta-row">
+          <h3>Empathy Map Tool</h3>
+          <button class="btn-info" aria-expanded="false" data-target="desc-6">Info</button>
+        </div>
+        <p id="desc-6" class="desc">Created a web-based Empathy Map tool that helps design teams visualize user needs, emotions, and behaviors during product development. The tool provides a structured interface for understanding user perspectives, enabling more human-centered and innovative solutions.</p>
+        <p class="tech">Tech Stack: HTML, CSS, JavaScript</p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Stiver Yashraj | Built with ❤️ using HTML &amp; CSS</p>
+    <p>
+      <a href="https://github.com/yourgithub" target="_blank" rel="noreferrer">GitHub</a> |
+      <a href="https://linkedin.com/in/yourlinkedin" target="_blank" rel="noreferrer">LinkedIn</a>
+    </p>
+  </footer>
+
+  <script>
+    // Toggle description visibility for Info buttons
+    document.querySelectorAll('.btn-info').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-target');
+        const el = document.getElementById(id);
+        if (!el) return;
+        const isOpen = el.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        // Optionally scroll the card into view when opened on small screens
+        if (isOpen && window.innerWidth < 640) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    });
+
+    // Keyboard accessibility: allow Enter/Space on focused button
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && document.activeElement.classList.contains('btn-info')) {
+        e.preventDefault();
+        document.activeElement.click();
+      }
+    });
+  </script>
+</body>
+</html>

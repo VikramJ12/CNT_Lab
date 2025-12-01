@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dijkstra's Algorithm - Visual Explanation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        button.reset {
+            background: #e74c3c;
+        }
+
+        button.reset:hover {
+            background: #c0392b;
+        }
+
+        #canvas {
+            width: 100%;
+            height: 500px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: #fafafa;
+            margin-bottom: 20px;
+        }
+
+        .info-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+
+        .info-box h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .distance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .distance-table th,
+        .distance-table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .distance-table th {
+            background: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+
+        .distance-table tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        .current-step {
+            background: #fff3cd !important;
+            font-weight: bold;
+        }
+
+        .visited {
+            background: #d4edda !important;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-circle {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 3px solid #333;
+        }
+
+        .legend-line {
+            width: 50px;
+            height: 4px;
+            border-radius: 2px;
+        }
+
+        .algorithm-steps {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #3498db;
+        }
+
+        .algorithm-steps ol {
+            margin-left: 20px;
+            line-height: 2;
+        }
+
+        .algorithm-steps li {
+            margin-bottom: 10px;
+        }
+
+        .routing-info {
+            background: #fff3e0;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-left: 4px solid #ff9800;
+        }
+
+        .routing-info h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .routing-info ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .routing-info strong {
+            color: #bf360c;
+        }
+
+        .code-box {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+
+        .code-box pre {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .info-panel {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+
+        .step-indicator {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            padding: 15px;
+            background: #e8f4f8;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .comparison-table th {
+            background: #3498db;
+            color: white;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Dijkstra's Algorithm - Interactive Visualization</h1>
+        <p class="subtitle">Experiment 2: Link State Routing Protocol (OSPF)</p>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-circle" style="background: #3498db;"></div>
+                <span>Source Node</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-circle" style="background: #2ecc71;"></div>
+                <span>Visited Node</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-circle" style="background: #95a5a6;"></div>
+                <span>Unvisited Node</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-circle" style="background: #f39c12;"></div>
+                <span>Current Node</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-line" style="background: #2ecc71;"></div>
+                <span>Shortest Path</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-line" style="background: #e74c3c;"></div>
+                <span>Being Evaluated</span>
+            </div>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator" id="stepIndicator">
+            Ready to start! Click "Next Step" to begin.
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button id="nextBtn" onclick="nextStep()">▶ Next Step</button>
+            <button id="autoBtn" onclick="autoPlay()">⏯ Auto Play</button>
+            <button id="resetBtn" class="reset" onclick="resetAnimation()">↻ Reset</button>
+        </div>
+
+        <!-- Canvas -->
+        <svg id="canvas" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+            <!-- Edges will be drawn here -->
+            <g id="edges"></g>
+            <!-- Nodes will be drawn here -->
+            <g id="nodes"></g>
+        </svg>
+
+        <!-- Info Panel -->
+        <div class="info-panel">
+            <div class="info-box">
+                <h3>📊 Distance Table</h3>
+                <table class="distance-table" id="distanceTable">
+                    <thead>
+                        <tr>
+                            <th>Node</th>
+                            <th>Distance</th>
+                            <th>Previous</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-box">
+                <h3>📝 Current Step Explanation</h3>
+                <div id="stepExplanation" style="line-height: 1.8; color: #555;">
+                    Click "Next Step" to start the algorithm.
+                </div>
+            </div>
+        </div>
+
+        <!-- Algorithm Steps -->
+        <div class="algorithm-steps">
+            <h3>🔢 Dijkstra's Algorithm Steps:</h3>
+            <ol>
+                <li><strong>Initialize:</strong> Set distance to source = 0, all others = ∞</li>
+                <li><strong>Select:</strong> Pick the unvisited node with smallest distance</li>
+                <li><strong>Update:</strong> For each neighbor, calculate: new_distance = current_distance + edge_weight</li>
+                <li><strong>Relaxation:</strong> If new_distance < old_distance, update it</li>
+                <li><strong>Mark Visited:</strong> Mark current node as visited</li>
+                <li><strong>Repeat:</strong> Continue until all nodes are visited</li>
+            </ol>
+        </div>
+
+        <!-- Routing Protocol Explanation -->
+        <div class="section">
+            <h2 class="section-title">🌐 How Dijkstra is Used in Routing Protocols (OSPF)</h2>
+            
+            <div class="routing-info">
+                <h3>📡 Link State Routing Protocol - OSPF (Open Shortest Path First)</h3>
+                <p style="margin-bottom: 15px; line-height: 1.8;">
+                    OSPF is one of the most widely used interior gateway protocols (IGP) in enterprise networks. 
+                    It uses Dijkstra's algorithm as its core path computation engine.
+                </p>
+
+                <h4 style="color: #e65100; margin-top: 20px; margin-bottom: 10px;">🔄 How OSPF Works:</h4>
+                <ol style="line-height: 2; margin-left: 20px;">
+                    <li><strong>Neighbor Discovery:</strong> Routers discover neighbors using Hello packets</li>
+                    <li><strong>Link State Advertisements (LSAs):</strong> Each router broadcasts information about:
+                        <ul style="margin-left: 30px; margin-top: 5px;">
+                            <li>Its directly connected links</li>
+                            <li>Cost/metric of each link (based on bandwidth)</li>
+                            <li>Status of each link (up/down)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Link State Database (LSDB):</strong> Each router builds a complete topology map</li>
+                    <li><strong>Dijkstra's SPF Calculation:</strong> Each router runs Dijkstra's algorithm to compute shortest paths</li>
+                    <li><strong>Routing Table Construction:</strong> Results populate the routing table (forwarding table)</li>
+                </ol>
+
+                <h4 style="color: #e65100; margin-top: 20px; margin-bottom: 10px;">🎯 Why Dijkstra for Routing?</h4>
+                <ul style="margin-left: 20px; line-height: 2;">
+                    <li><strong>Optimal Paths:</strong> Always finds the shortest path (minimum cost)</li>
+                    <li><strong>Complete View:</strong> Each router has full network topology</li>
+                    <li><strong>Fast Convergence:</strong> Quick adaptation to network changes</li>
+                    <li><strong>Loop-Free:</strong> Guaranteed loop-free paths</li>
+                    <li><strong>Scalability:</strong> Efficient with hierarchical design (areas)</li>
+                </ul>
+
+                <h4 style="color: #e65100; margin-top: 20px; margin-bottom: 10px;">📊 Real-World Example:</h4>
+                <p style="line-height: 1.8; margin-top: 10px;">
+                    <strong>Scenario:</strong> A packet needs to travel from Router A to Router F in a corporate network.
+                </p>
+                <ul style="margin-left: 20px; line-height: 2; margin-top: 10px;">
+                    <li><strong>Step 1:</strong> Router A has complete network map from OSPF LSAs</li>
+                    <li><strong>Step 2:</strong> Runs Dijkstra with itself as source node</li>
+                    <li><strong>Step 3:</strong> Computes shortest path: A → B → D → F (cost = 7)</li>
+                    <li><strong>Step 4:</strong> Installs route in forwarding table: "To reach F, send to B"</li>
+                    <li><strong>Step 5:</strong> Forwards packet to next hop (Router B)</li>
+                    <li><strong>Step 6:</strong> Router B repeats: "To reach F, send to D", and so on</li>
+                </ul>
+
+                <h4 style="color: #e65100; margin-top: 20px; margin-bottom: 10px;">⚡ Link Cost Calculation:</h4>
+                <p style="line-height: 1.8; margin-top: 10px;">
+                    OSPF calculates link cost based on bandwidth:
+                    <br><strong>Cost = Reference Bandwidth / Interface Bandwidth</strong>
+                </p>
+                <ul style="margin-left: 20px; margin-top: 10px; line-height: 2;">
+                    <li>10 Gbps link: Cost = 1</li>
+                    <li>1 Gbps link: Cost = 10</li>
+                    <li>100 Mbps link: Cost = 100</li>
+                    <li>10 Mbps link: Cost = 1000</li>
+                </ul>
+                <p style="margin-top: 10px; font-style: italic; color: #666;">
+                    This ensures faster links are preferred in routing decisions.
+                </p>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="section">
+            <h2 class="section-title">⚖️ Link State vs Distance Vector Routing</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Link State (OSPF - uses Dijkstra)</th>
+                        <th>Distance Vector (RIP - uses Bellman-Ford)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Algorithm</strong></td>
+                        <td>Dijkstra's Algorithm</td>
+                        <td>Bellman-Ford Algorithm</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Knowledge</strong></td>
+                        <td>Complete network topology</td>
+                        <td>Only neighbor distances</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Updates</strong></td>
+                        <td>Link state changes only (event-driven)</td>
+                        <td>Periodic updates (every 30s)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Convergence</strong></td>
+                        <td>Fast (seconds)</td>
+                        <td>Slow (minutes)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Loop Risk</strong></td>
+                        <td>Loop-free (global view)</td>
+                        <td>Possible (count-to-infinity problem)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CPU/Memory</strong></td>
+                        <td>Higher (full topology database)</td>
+                        <td>Lower (routing table only)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scalability</strong></td>
+                        <td>Excellent (with areas)</td>
+                        <td>Limited (max 15 hops)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Metric</strong></td>
+                        <td>Cost (bandwidth-based)</td>
+                        <td>Hop count</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Examples</strong></td>
+                        <td>OSPF, IS-IS</td>
+                        <td>RIP, IGRP</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Code Example -->
+        <div class="section">
+            <h2 class="section-title">💻 Implementation Walkthrough</h2>
+            <div class="code-box">
+                <pre>
+<span class="highlight">// Graph representation: Adjacency List</span>
+Router Network:
+    A: {B: 2, C: 4}
+    B: {A: 2, C: 1, D: 7}
+    C: {A: 4, B: 1, D: 3, E: 5}
+    D: {B: 7, C: 3, E: 2, F: 1}
+    E: {C: 5, D: 2, F: 4}
+    F: {D: 1, E: 4}
+
+<span class="highlight">// Dijkstra execution from source A:</span>
+
+<span class="highlight">Iteration 1:</span> Select A (distance = 0)
+    Update B: 0 + 2 = 2 ✓
+    Update C: 0 + 4 = 4 ✓
+    Mark A as visited
+
+<span class="highlight">Iteration 2:</span> Select B (distance = 2)
+    Update C: 2 + 1 = 3 < 4 ✓ (improved!)
+    Update D: 2 + 7 = 9 ✓
+    Mark B as visited
+
+<span class="highlight">Iteration 3:</span> Select C (distance = 3)
+    Update D: 3 + 3 = 6 < 9 ✓ (improved!)
+    Update E: 3 + 5 = 8 ✓
+    Mark C as visited
+
+<span class="highlight">Iteration 4:</span> Select D (distance = 6)
+    Update E: 6 + 2 = 8 (no change)
+    Update F: 6 + 1 = 7 ✓
+    Mark D as visited
+
+<span class="highlight">Iteration 5:</span> Select F (distance = 7)
+    Update E: 7 + 4 = 11 > 8 (no change)
+    Mark F as visited
+
+<span class="highlight">Iteration 6:</span> Select E (distance = 8)
+    All neighbors visited
+    Mark E as visited
+
+<span class="highlight">Final Shortest Paths from A:</span>
+    A → A: 0
+    A → B: 2 (path: A → B)
+    A → C: 3 (path: A → B → C)
+    A → D: 6 (path: A → B → C → D)
+    A → E: 8 (path: A → B → C → E)
+    A → F: 7 (path: A → B → C → D → F)
+                </pre>
+            </div>
+        </div>
+
+        <!-- Key Insights -->
+        <div class="routing-info" style="background: #e8f5e9; border-left-color: #4caf50;">
+            <h3 style="color: #2e7d32;">💡 Key Insights: Why OSPF Uses Dijkstra</h3>
+            <ul style="line-height: 2; margin-left: 20px;">
+                <li><strong>Guaranteed Optimality:</strong> Dijkstra always finds the true shortest path (unlike heuristics)</li>
+                <li><strong>Efficient Computation:</strong> O(V²) or O(E log V) with priority queue - fast enough for routers</li>
+                <li><strong>Proactive Routing:</strong> Paths are pre-computed, so packet forwarding is instant (table lookup)</li>
+                <li><strong>Supports QoS:</strong> Can use different metrics (delay, bandwidth, cost) for path selection</li>
+                <li><strong>Load Balancing:</strong> Equal-cost multi-path (ECMP) when multiple shortest paths exist</li>
+                <li><strong>Network Visibility:</strong> Complete topology awareness helps with traffic engineering</li>
+                <li><strong>Fast Failure Recovery:</strong> Re-run Dijkstra only when topology changes (LSA updates)</li>
+            </ul>
+
+            <h4 style="color: #2e7d32; margin-top: 20px; margin-bottom: 10px;">🏢 Real-World Applications:</h4>
+            <ul style="line-height: 2; margin-left: 20px;">
+                <li><strong>Enterprise Networks:</strong> Campus networks, data centers</li>
+                <li><strong>ISP Core Networks:</strong> Backbone routing between cities</li>
+                <li><strong>Data Center Fabrics:</strong> Leaf-spine architectures</li>
+                <li><strong>SD-WAN:</strong> Dynamic path selection across WAN links</li>
+                <li><strong>Cloud Networks:</strong> Virtual network routing (AWS, Azure, GCP)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Network graph definition
+        const nodes = [
+            { id: 'A', x: 100, y: 250, label: 'Router A' },
+            { id: 'B', x: 250, y: 150, label: 'Router B' },
+            { id: 'C', x: 250, y: 350, label: 'Router C' },
+            { id: 'D', x: 450, y: 150, label: 'Router D' },
+            { id: 'E', x: 450, y: 350, label: 'Router E' },
+            { id: 'F', x: 650, y: 250, label: 'Router F' }
+        ];
+
+        const edges = [
+            { from: 'A', to: 'B', weight: 2 },
+            { from: 'A', to: 'C', weight: 4 },
+            { from: 'B', to: 'C', weight: 1 },
+            { from: 'B', to: 'D', weight: 7 },
+            { from: 'C', to: 'D', weight: 3 },
+            { from: 'C', to: 'E', weight: 5 },
+            { from: 'D', to: 'E', weight: 2 },
+            { from: 'D', to: 'F', weight: 1 },
+            { from: 'E', to: 'F', weight: 4 }
+        ];
+
+        // Algorithm state
+        let step = 0;
+        let distances = {};
+        let previous = {};
+        let visited = new Set();
+        let unvisited = new Set();
+        let currentNode = null;
+        let steps = [];
+        let autoPlayInterval = null;
+
+        // Initialize
+        function init() {
+            // Reset state
+            distances = {};
+            previous = {};
+            visited = new Set();
+            unvisited = new Set(nodes.map(n => n.id));
+            currentNode = 'A';
+            step = 0;
+
+            // Initialize distances
+            nodes.forEach(node => {
+                distances[node.id] = node.id === 'A' ? 0 : Infinity;
+                previous[node.id] = null;
+            });
+
+            // Generate steps
+            generateSteps();
+            
+            // Draw initial state
+            drawGraph();
+            updateTable();
+        }
+
+        function generateSteps() {
+            steps = [];
+            let tempDistances = { ...distances };
+            let tempPrevious = { ...previous };
+            let tempVisited = new Set();
+            let tempUnvisited = new Set(nodes.map(n => n.id));
+
+            while (tempUnvisited.size > 0) {
+                // Find node with minimum distance
+                let minNode = null;
+                let minDist = Infinity;
+                
+                tempUnvisited.forEach(node => {
+                    if (tempDistances[node] < minDist) {
+                        minDist = tempDistances[node];
+                        minNode = node;
+                    }
+                });
+
+                if (minNode === null || minDist === Infinity) break;
+
+                // Process this node
+                let neighbors = edges.filter(e => 
+                    (e.from === minNode || e.to === minNode) && 
+                    !tempVisited.has(e.from === minNode ? e.to : e.from)
+                );
+
+                let updates = [];
+                neighbors.forEach(edge => {
+                    let neighbor = edge.from === minNode ? edge.to : edge.from;
+                    let newDist = tempDistances[minNode] + edge.weight;
+                    
+                    if (newDist < tempDistances[neighbor]) {
+                        let oldDist = tempDistances[neighbor];
+                        tempDistances[neighbor] = newDist;
+                        tempPrevious[neighbor] = minNode;
+                        updates.push({
+                            neighbor,
+                            oldDist,
+                            newDist,
+                            via: minNode
+                        });
+                    }
+                });
+
+                steps.push({
+                    currentNode: minNode,
+                    distances: { ...tempDistances },
+                    previous: { ...tempPrevious },
+                    visited: new Set(tempVisited),
+                    updates: updates,
+                    explanation: generateExplanation(minNode, tempDistances[minNode], updates)
+                });
+
+                tempVisited.add(minNode);
+                tempUnvisited.delete(minNode);
+            }
+        }
+
+        function generateExplanation(node, dist, updates) {
+            let exp = `<strong>Iteration ${step + 1}:</strong><br>`;
+            exp += `Selected node <strong>${node}</strong> with distance <strong>${dist === Infinity ? '∞' : dist}</strong><br><br>`;
+            
+            if (updates.length > 0) {
+                exp += `<strong>Updating neighbors:</strong><br>`;
+                updates.forEach(u => {
+                    exp += `• ${u.neighbor}: ${u.oldDist === Infinity ? '∞' : u.oldDist} → <strong>${u.newDist}</strong> `;
+                    exp += `(via ${u.via})<br>`;
+                });
+            } else {
+                exp += `No neighbors to update or all neighbors visited.`;
+            }
+            
+            exp += `<br>Marking <strong>${node}</strong> as visited.`;
+            return exp;
+        }
+
+        function nextStep() {
+            if (step < steps.length) {
+                let currentStep = steps[step];
+                
+                currentNode = currentStep.currentNode;
+                distances = { ...currentStep.distances };
+                previous = { ...currentStep.previous };
+                visited = new Set(currentStep.visited);
+                visited.add(currentNode);
+                unvisited.delete(currentNode);
+
+                document.getElementById('stepExplanation').innerHTML = currentStep.explanation;
+                document.getElementById('stepIndicator').textContent = 
+                    `Step ${step + 1} of ${steps.length}: Processing Node ${currentNode}`;
+
+                drawGraph();
+                updateTable();
+                
+                step++;
+
+                if (step >= steps.length) {
+                    document.getElementById('nextBtn').disabled = true;
+                    document.getElementById('stepIndicator').textContent = 
+                        '✅ Algorithm Complete! All shortest paths found.';
+                    if (autoPlayInterval) {
+                        clearInterval(autoPlayInterval);
+                        autoPlayInterval = null;
+                        document.getElementById('autoBtn').textContent = '⏯ Auto Play';
+                    }
+                }
+            }
+        }
+
+        function autoPlay() {
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = null;
+                document.getElementById('autoBtn').textContent = '⏯ Auto Play';
+            } else {
+                autoPlayInterval = setInterval(() => {
+                    if (step < steps.length) {
+                        nextStep();
+                    } else {
+                        clearInterval(autoPlayInterval);
+                        autoPlayInterval = null;
+                        document.getElementById('autoBtn').textContent = '⏯ Auto Play';
+                    }
+                }, 1500);
+                document.getElementById('autoBtn').textContent = '⏸ Pause';
+            }
+        }
+
+        function resetAnimation() {
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = null;
+                document.getElementById('autoBtn').textContent = '⏯ Auto Play';
+            }
+            init();
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('stepExplanation').innerHTML = 'Click "Next Step" to start the algorithm.';
+            document.getElementById('stepIndicator').textContent = 'Ready to start! Click "Next Step" to begin.';
+        }
+
+        function drawGraph() {
+            const edgesGroup = document.getElementById('edges');
+            const nodesGroup = document.getElementById('nodes');
+            
+            edgesGroup.innerHTML = '';
+            nodesGroup.innerHTML = '';
+
+            // Get shortest path edges
+            let pathEdges = new Set();
+            if (step > 0) {
+                nodes.forEach(node => {
+                    if (previous[node.id]) {
+                        pathEdges.add(`${previous[node.id]}-${node.id}`);
+                        pathEdges.add(`${node.id}-${previous[node.id]}`);
+                    }
+                });
+            }
+
+            // Draw edges
+            edges.forEach(edge => {
+                const fromNode = nodes.find(n => n.id === edge.from);
+                const toNode = nodes.find(n => n.id === edge.to);
+                
+                const isPath = pathEdges.has(`${edge.from}-${edge.to}`) && 
+                              visited.has(edge.from) && visited.has(edge.to);
+                
+                const isCurrent = currentNode && 
+                                (edge.from === currentNode || edge.to === currentNode) &&
+                                !visited.has(edge.from === currentNode ? edge.to : edge.from);
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', fromNode.x);
+                line.setAttribute('y1', fromNode.y);
+                line.setAttribute('x2', toNode.x);
+                line.setAttribute('y2', toNode.y);
+                line.setAttribute('stroke', isCurrent ? '#e74c3c' : (isPath ? '#2ecc71' : '#95a5a6'));
+                line.setAttribute('stroke-width', isPath ? '4' : '2');
+                line.setAttribute('opacity', isPath ? '1' : '0.6');
+                edgesGroup.appendChild(line);
+
+                // Edge weight label
+                const midX = (fromNode.x + toNode.x) / 2;
+                const midY = (fromNode.y + toNode.y) / 2;
+                
+                const bg = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                bg.setAttribute('cx', midX);
+                bg.setAttribute('cy', midY);
+                bg.setAttribute('r', '15');
+                bg.setAttribute('fill', 'white');
+                bg.setAttribute('stroke', '#333');
+                bg.setAttribute('stroke-width', '1');
+                edgesGroup.appendChild(bg);
+
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', midX);
+                text.setAttribute('y', midY + 5);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('font-size', '14');
+                text.setAttribute('font-weight', 'bold');
+                text.setAttribute('fill', '#333');
+                text.textContent = edge.weight;
+                edgesGroup.appendChild(text);
+            });
+
+            // Draw nodes
+            nodes.forEach(node => {
+                const isSource = node.id === 'A';
+                const isVisited = visited.has(node.id);
+                const isCurrent = node.id === currentNode;
+
+                let fillColor = '#95a5a6'; // unvisited
+                if (isSource) fillColor = '#3498db'; // source
+                else if (isCurrent) fillColor = '#f39c12'; // current
+                else if (isVisited) fillColor = '#2ecc71'; // visited
+
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', node.x);
+                circle.setAttribute('cy', node.y);
+                circle.setAttribute('r', '30');
+                circle.setAttribute('fill', fillColor);
+                circle.setAttribute('stroke', '#333');
+                circle.setAttribute('stroke-width', isCurrent ? '4' : '3');
+                nodesGroup.appendChild(circle);
+
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('x', node.x);
+                label.setAttribute('y', node.y + 5);
+                label.setAttribute('text-anchor', 'middle');
+                label.setAttribute('font-size', '20');
+                label.setAttribute('font-weight', 'bold');
+                label.setAttribute('fill', 'white');
+                label.textContent = node.id;
+                nodesGroup.appendChild(label);
+
+                // Distance label
+                const distText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                distText.setAttribute('x', node.x);
+                distText.setAttribute('y', node.y + 50);
+                distText.setAttribute('text-anchor', 'middle');
+                distText.setAttribute('font-size', '14');
+                distText.setAttribute('font-weight', 'bold');
+                distText.setAttribute('fill', '#2c3e50');
+                distText.textContent = distances[node.id] === Infinity ? '∞' : distances[node.id];
+                nodesGroup.appendChild(distText);
+
+                // Node label
+                const nameText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                nameText.setAttribute('x', node.x);
+                nameText.setAttribute('y', node.y - 45);
+                nameText.setAttribute('text-anchor', 'middle');
+                nameText.setAttribute('font-size', '12');
+                nameText.setAttribute('fill', '#555');
+                nameText.textContent = node.label;
+                nodesGroup.appendChild(nameText);
+            });
+        }
+
+        function updateTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            nodes.forEach(node => {
+                const row = tbody.insertRow();
+                const isVisited = visited.has(node.id);
+                const isCurrent = node.id === currentNode;
+
+                if (isCurrent) row.classList.add('current-step');
+                else if (isVisited) row.classList.add('visited');
+
+                row.insertCell(0).textContent = node.id;
+                row.insertCell(1).textContent = distances[node.id] === Infinity ? '∞' : distances[node.id];
+                row.insertCell(2).textContent = previous[node.id] || '-';
+                row.insertCell(3).textContent = isVisited ? '✓ Visited' : 
+                                                isCurrent ? '⚡ Current' : '⏳ Pending';
+            });
+        }
+
+        // Initialize on load
+        window.onload = init;
+    </script>
+</body>
+</html>
